@@ -1,5 +1,0 @@
-window.addEventListener('message',e=>{if([...document.querySelectorAll('iframe')].some(f=>f.contentWindow===e.source)&&Number.isFinite(e.data?.sceneScroll))boundedScroll(e.data.sceneScroll)});
-const scaleFrame=document.querySelector('iframe[src="scale/index.html"]');const streetSection=document.querySelector('.street-locked');window.addEventListener('message',e=>{if(e.source!==scaleFrame.contentWindow||typeof e.data?.scaleComplete!=='boolean')return;streetSection.hidden=!e.data.scaleComplete;});
-// Stop at each full-screen scene entrance before accepting another gesture.
-let boundaryUntil=0;
-function boundedScroll(delta){if(performance.now()<boundaryUntil)return;const y=window.scrollY;const stops=[...document.querySelectorAll('.later-scenes .linked-scene,#share-track,#ending-track')].filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect().top+y).sort((a,b)=>a-b);const stop=delta>0?stops.find(v=>v>y+2&&v<=y+delta):stops.reverse().find(v=>v<y-2&&v>=y+delta);if(stop!==undefined){window.scrollTo(0,stop);boundaryUntil=performance.now()+350;}else window.scrollBy(0,delta);}
