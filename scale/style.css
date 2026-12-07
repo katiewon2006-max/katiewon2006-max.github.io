@@ -1,0 +1,43 @@
+*{box-sizing:border-box}body{margin:0;background:#fcf4d9;display:grid;place-items:center;min-height:100vh;font-family:Pretendard,'Apple SD Gothic Neo',Arial,sans-serif}#stage{width:min(100vw,177.7778vh);aspect-ratio:16/9;position:relative;container-type:inline-size;overflow:hidden}.design{position:absolute;width:100%;height:100%;inset:0}#person{position:absolute;left:46%;top:71%;width:7%;height:17%;border:0;background:transparent;cursor:pointer}#person:hover{outline:2px dashed #ed117d;border-radius:20px}#result{position:absolute;inset:26% 0 0;background:#fcf4d9 url('assets/ground.webp') center bottom/100% 28% no-repeat;text-align:center;color:#202587}#result[hidden]{display:none}.number{font-family:Arial,sans-serif;font-size:calc(19 * var(--unit, min(1vw,1.7777778dvh)));font-weight:900;line-height:.96;color:#ed117d;text-shadow:calc(1 * var(--unit, min(1vw,1.7777778dvh))) calc(1.4 * var(--unit, min(1vw,1.7777778dvh))) #202080;letter-spacing:calc(-.8 * var(--unit, min(1vw,1.7777778dvh)))}.metric{font-size:calc(1.7 * var(--unit, min(1vw,1.7777778dvh)));font-weight:700;margin-top:calc(1.2 * var(--unit, min(1vw,1.7777778dvh)))}.people{display:grid;grid-template-columns:repeat(25,1fr);gap:calc(.25 * var(--unit, min(1vw,1.7777778dvh)));width:52%;margin:calc(1 * var(--unit, min(1vw,1.7777778dvh))) auto}.people img{height:calc(1.65 * var(--unit, min(1vw,1.7777778dvh)));width:auto;justify-self:center;opacity:0;transition:opacity .15s}.people img.on{opacity:1}.people img.off{opacity:.22}.other{font-size:calc(1.3 * var(--unit, min(1vw,1.7777778dvh)));font-weight:700}.source{position:absolute;bottom:calc(1.1 * var(--unit, min(1vw,1.7777778dvh)));left:0;width:100%;color:white;font-size:calc(.85 * var(--unit, min(1vw,1.7777778dvh)));line-height:1.6}.source a,.source button{color:inherit;font:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+/* Fixed stage and shared artwork, independent of interaction state */
+body{background:#fff6d9;display:block;overflow:hidden}#stage{width:100vw;height:100dvh;aspect-ratio:auto;background:#fff6d9}.design{object-fit:fill;z-index:0}#stage:before{content:'';position:absolute;inset:0;background:#fff6d9 url('assets/header.png') top center/100% 26.0417% no-repeat;z-index:1}#stage:after{content:'';position:absolute;left:0;right:0;bottom:0;height:27%;background:url('assets/ground.webp') center bottom/100% 100% no-repeat;z-index:2;pointer-events:none}.design{display:none}#person{z-index:4;left:50%;top:auto;bottom:12.4%;width:3.5%;height:13.5%;transform:translateX(-50%);background:url('assets/person.png') center bottom/contain no-repeat}#person[hidden]{display:none}#stage:not(.active) .initial{display:block}.initial{position:absolute;z-index:3;left:0;right:0;top:26%;text-align:center;display:none;font:900 calc(26 * var(--unit, min(1vw,1.7777778dvh)))/.95 Arial,sans-serif;color:#ed117d;text-shadow:calc(.9 * var(--unit, min(1vw,1.7777778dvh))) calc(1.2 * var(--unit, min(1vw,1.7777778dvh))) #202080;letter-spacing:calc(-1.1 * var(--unit, min(1vw,1.7777778dvh)))}.hint{position:absolute;z-index:4;bottom:5.5%;width:100%;text-align:center;color:#fff6d9;font-size:calc(1.05 * var(--unit, min(1vw,1.7777778dvh)))}.active .hint{display:none}#result{z-index:3;background:none;inset:26% 0 0}.number{font-family:'Arial Black',Arial,sans-serif;font-size:calc(18 * var(--unit, min(1vw,1.7777778dvh)));font-weight:900;letter-spacing:calc(-.65 * var(--unit, min(1vw,1.7777778dvh)));text-shadow:calc(.7 * var(--unit, min(1vw,1.7777778dvh))) calc(.85 * var(--unit, min(1vw,1.7777778dvh))) #202080;line-height:1; font-variant-numeric:tabular-nums}.metric{margin-top:calc(.7 * var(--unit, min(1vw,1.7777778dvh)))}.people{margin:calc(.65 * var(--unit, min(1vw,1.7777778dvh))) auto;gap:calc(.18 * var(--unit, min(1vw,1.7777778dvh)))}.people img{height:calc(1.55 * var(--unit, min(1vw,1.7777778dvh)))}.source{bottom:calc(1.1 * var(--unit, min(1vw,1.7777778dvh)))}.other{font-size:calc(1.2 * var(--unit, min(1vw,1.7777778dvh)))}
+#stage:after{height:28%;background-size:102% 100%;bottom:-.2%}#person{bottom:11.6%}.initial{top:27%;font-size:calc(25 * var(--unit, min(1vw,1.7777778dvh)))}.number{font-size:min(calc(18 * var(--unit, min(1vw,1.7777778dvh))),32vh)}
+/* Original artwork is the fixed full-bleed canvas in both states. */
+#stage:before,#stage:after{display:none} .design{display:block;object-fit:fill} .initial,.hint,#stage:not(.active) .initial{display:none} #person{left:46%;width:8%;height:16%;bottom:13%;background:none;transform:none}  #result{inset:26% 0 0} .number{font-size:min(calc(18 * var(--unit, min(1vw,1.7777778dvh))),32vh)} .source{bottom:calc(2.2 * var(--unit, min(1vw,1.7777778dvh)))}
+
+#person{left:46%;bottom:12.6%;height:16%;width:8%}
+
+html,body{height:100%;width:100%;margin:0;overflow:hidden}#stage{height:100%;width:100%;isolation:isolate}.design{display:block;object-fit:fill}.result-art{visibility:hidden}.active .result-art{visibility:visible}#result{background:none}.source{bottom:4%;}
+
+body{display:grid;place-items:center;min-height:100dvh}#stage{width:min(100vw,177.7777778dvh);height:auto;aspect-ratio:16/9}
+.source{bottom:5%;font-family:Paperlogy,sans-serif;font-weight:500;font-size:calc(.85 * var(--unit, min(1vw,1.7777778dvh)))}.source button{font-family:inherit}.source a,.source button{white-space:nowrap}
+
+/* Keep the proportional artwork flush with the viewport floor. */
+body{align-items:end;justify-items:center;min-height:0;height:100%;background:linear-gradient(to bottom,#fff6d9 calc(100% - 3px),#28338d calc(100% - 3px))}#stage{width:min(100%,177.7777778dvh);height:auto;aspect-ratio:16/9;max-height:100%;}
+
+.scale-heading{position:absolute;z-index:5;left:4.1667%;top:12%;color:#1f2b89;font-family:Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;pointer-events:none}.scale-heading h1{margin:0;font-size:calc(2.08 * var(--unit, min(1vw,1.7777778dvh)));font-weight:900;line-height:1.25;letter-spacing:-.04em}.scale-heading p{margin:calc(1.65 * var(--unit, min(1vw,1.7777778dvh))) 0 0;font-size:calc(1.39 * var(--unit, min(1vw,1.7777778dvh)));font-weight:500;line-height:1.3;letter-spacing:-.04em;white-space:nowrap}
+
+/* Align the editorial heading with the street scene. */
+.scale-heading{left:8%;top:18.6%;width:40%;color:#202781}.scale-heading h1{font-size:calc(2.08 * var(--unit, min(1vw,1.7777778dvh)));line-height:1.25;white-space:nowrap}.scale-heading p{font-size:calc(1.39 * var(--unit, min(1vw,1.7777778dvh)));line-height:1.5;margin:calc(1.65 * var(--unit, min(1vw,1.7777778dvh))) 0 0;white-space:normal;max-width:100%}#result{inset:34% 0 0}.number{font-size:min(calc(15 * var(--unit, min(1vw,1.7777778dvh))),27vh)}
+
+/* Match street title and raise the body copy without moving the statistic. */
+.scale-heading{left:8%;top:18.6%;width:70%;text-align:left}.scale-heading p{margin:calc(.75 * var(--unit, min(1vw,1.7777778dvh))) 0 0;line-height:1.5;font-weight:500;white-space:nowrap}
+
+/* Editorial typography refinement */
+.scale-heading{top:16%;left:8%}
+.scale-heading h1{font-weight:700;letter-spacing:0em;line-height:1.3}
+.scale-heading p{font-weight:500;letter-spacing:.015em;line-height:1.6;margin:calc(1.05 * var(--unit, min(1vw,1.7777778dvh))) 0 0}
+
+/* Lighter body and raised editorial block */
+.scale-heading{top:12.5%}.scale-heading p{font-weight:400}
+
+/* Optical alignment of the heading glyph edge with the body copy. */
+.scale-heading h1{transform:translateX(calc(-.15 * var(--unit, min(1vw,1.7777778dvh))))}
+
+/* Full-bleed artwork with proportional live typography. */
+#stage{width:100%;height:100dvh;max-height:none;aspect-ratio:auto;box-shadow:none!important;--unit:min(1vw,1.7777778dvh)}
+
+.design{object-fit:fill}
+
+/* Anchor editorial copy to the centered proportional 1920x1080 content grid. */
+.scale-heading{left:calc(50% - 42 * var(--unit));width:calc(70 * var(--unit));}
